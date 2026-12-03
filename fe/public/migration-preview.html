@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <title>Phúc Sơn – Bản thử chuyển đổi</title>
+  </head>
+  <body>
+    <main>
+      <h1>Phúc Sơn – Bản thử chuyển đổi</h1>
+      <p>Đăng nhập bằng tài khoản trong cơ sở dữ liệu thử.</p>
+      <form id="login">
+        <p><label>Tài khoản <input name="username" autocomplete="username" required></label></p>
+        <p><label>Mật khẩu <input name="password" type="password" autocomplete="current-password" required></label></p>
+        <button type="submit">Đăng nhập</button>
+      </form>
+      <button id="logout" type="button" hidden>Đăng xuất</button>
+      <form id="change-pin" hidden>
+        <p><label>PIN hiện tại <input name="currentPin" type="password" inputmode="numeric" required></label></p>
+        <p><label>PIN mới <input name="newPin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required></label></p>
+        <button type="submit">Đổi PIN</button>
+      </form>
+      <p id="status" role="status"></p>
+      <section id="summary" hidden>
+        <h2>Công nợ</h2>
+        <form id="summary-filter">
+          <label>Tên khách hoặc người thân <input name="query" type="search" maxlength="255"></label>
+          <button type="submit">Tìm</button>
+        </form>
+        <p id="summary-status" role="status"></p>
+        <table id="balances" hidden>
+          <thead><tr><th scope="col">Khách hàng</th><th scope="col">Người thân</th><th scope="col">Loại</th><th scope="col">Còn nợ</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button id="previous-page" type="button" disabled>Trang trước</button>
+        <button id="next-page" type="button" disabled>Trang sau</button>
+      </section>
+    </main>
+    <script src="./migration-preview.js" defer></script>
+  </body>
+</html>

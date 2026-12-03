@@ -1,0 +1,30 @@
+{
+  "productName": "Phúc Sơn Migration Preview",
+  "version": "0.1.0",
+  "identifier": "vn.phucson.pos.migration-preview",
+  "build": {
+    "frontendDist": "../fe/dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Phúc Sơn – Bản thử chuyển đổi",
+        "width": 1100,
+        "height": 750
+      }
+    ],
+    "security": {
+      "capabilities": [
+        {
+          "identifier": "main-close-event",
+          "windows": ["main"],
+          "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+        }
+      ],
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob: https://img.vietqr.io; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": { "active": false }
+}
