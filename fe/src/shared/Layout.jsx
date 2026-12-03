@@ -56,7 +56,7 @@ export default function Layout() {
       <header className="topbar">
         <div>
           <p className="brand">Tạp hóa Phúc Sơn</p>
-          <p className="sub">Quản lý công nợ</p>
+          <p className="sub">{import.meta.env.DEV && import.meta.env.MODE === 'web-preview' ? 'Xem thử web' : 'Quản lý công nợ'}</p>
         </div>
         <nav>
           <NavLink to="/" end>

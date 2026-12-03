@@ -2,9 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   Banknote,
+  History,
   NotebookPen,
+  Package,
+  PackagePlus,
   Plus,
   ScanBarcode,
+  Search,
   Trash2,
   X,
 } from 'lucide-react'
@@ -1352,10 +1356,12 @@ export default function PosPage() {
     <div className="pos-shell">
       <header className="pos-topbar">
         <div className="pos-search-wrap">
+          <Search className="pos-search-icon" size={20} aria-hidden />
           <input
             ref={searchRef}
             className="pos-search"
-            placeholder="Quét mã / mã / tên / 123-(tên hàng)"
+            aria-label="Tìm hàng hóa"
+            placeholder="Tìm hàng hóa theo tên hoặc mã"
             value={q}
             onChange={(e) => {
               const raw = e.target.value
@@ -1530,6 +1536,17 @@ export default function PosPage() {
             <Plus size={26} strokeWidth={2} aria-hidden />
           </button>
         </div>
+        <div className="pos-toolbar-actions" role="group" aria-label="Thao tác bán hàng">
+          <button type="button" aria-label="Hàng không mã vạch" title="Hàng không mã vạch" onClick={() => setQuickOpen(true)}>
+            <PackagePlus size={22} aria-hidden />
+          </button>
+          <Link to="/products" aria-label="Hàng hóa" title="Hàng hóa">
+            <Package size={22} aria-hidden />
+          </Link>
+          <Link to="/sales" aria-label="Lịch sử bán" title="Lịch sử bán">
+            <History size={22} aria-hidden />
+          </Link>
+        </div>
       </header>
 
       <div className="pos-body">
@@ -1555,12 +1572,6 @@ export default function PosPage() {
             </div>
           )}
           {error && <p className="pos-error">{error}</p>}
-          <div className="pos-cart-tools">
-            <button type="button" className="pos-add-nobarcode" onClick={() => setQuickOpen(true)}>
-              <Plus size={16} strokeWidth={2.5} aria-hidden />
-              Hàng không mã vạch
-            </button>
-          </div>
           <div
             className="pos-cart-table-wrap"
             onMouseDown={() => {
@@ -1570,8 +1581,8 @@ export default function PosPage() {
           >
             <table className="pos-cart-table">
               <colgroup>
-                <col className="pos-col-del" />
                 <col className="pos-col-stt" />
+                <col className="pos-col-del" />
                 <col className="pos-col-name" />
                 <col className="pos-col-unit" />
                 <col className="pos-col-qty" />
@@ -1581,11 +1592,11 @@ export default function PosPage() {
               {(active?.items?.length ?? 0) > 0 && (
                 <thead>
                   <tr>
-                    <th className="pos-col-del" aria-label="Xóa dòng" />
                     <th className="pos-col-stt">STT</th>
+                    <th className="pos-col-del" aria-label="Xóa dòng" />
                     <th className="pos-col-name">Tên hàng</th>
-                    <th className="pos-col-unit">đơn vị</th>
-                    <th className="pos-col-qty">số lượng</th>
+                    <th className="pos-col-unit">Đơn vị</th>
+                    <th className="pos-col-qty">Số lượng</th>
                     <th className="pos-col-price">Đơn giá</th>
                     <th className="pos-col-total">Thành tiền</th>
                   </tr>
@@ -1594,6 +1605,7 @@ export default function PosPage() {
               <tbody>
                 {active?.items.map((it, idx) => (
                   <tr key={it.lineId}>
+                    <td className="pos-col-stt">{idx + 1}</td>
                     <td className="pos-col-del">
                       <button
                         type="button"
@@ -1613,9 +1625,9 @@ export default function PosPage() {
                         <Trash2 size={18} strokeWidth={2.25} aria-hidden />
                       </button>
                     </td>
-                    <td className="pos-col-stt">{idx + 1}</td>
                     <td className="pos-col-name" title={it.name}>
                       {it.name}
+                      {it.barcode && <small className="pos-line-barcode">{it.barcode}</small>}
                     </td>
                     <td className="pos-col-unit">
                       {(it.units || []).length > 1 ? (
@@ -1902,8 +1914,9 @@ export default function PosPage() {
           </div>
         </section>
 
-        <aside className="pos-pay" aria-label="Thanh toán hóa đơn">
+        <aside className="pos-pay" aria-labelledby="pos-pay-title">
           <div className="pos-pay-content">
+            <h2 className="pos-pay-title" id="pos-pay-title">Thanh toán hóa đơn</h2>
             <div className="pos-pay-head">
               <span className="pos-pay-head-user">{username || 'admin'}</span>
               <span>{nowLabel}</span>

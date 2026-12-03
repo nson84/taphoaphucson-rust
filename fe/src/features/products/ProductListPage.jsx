@@ -537,16 +537,16 @@ export default function ProductListPage() {
         <table className="product-list-table accent-data-table">
           <thead>
             <tr>
-              <th className="product-col-thumb" />
-              <th>Mã hàng</th>
-              <th>Tên hàng</th>
-              <th>Nhóm</th>
-              <th>Giá bán</th>
-              <th>Giá vốn</th>
-              <th>Tồn kho</th>
-              <th>Đơn vị</th>
-              <th>Thời gian tạo</th>
-              <th />
+              <th className="product-col-thumb" scope="col">Ảnh</th>
+              <th className="product-col-code" scope="col">Mã hàng</th>
+              <th className="product-col-name" scope="col">Tên hàng</th>
+              <th className="product-col-cat" scope="col">Nhóm</th>
+              <th className="product-col-money" scope="col">Giá bán</th>
+              <th className="product-col-money" scope="col">Giá vốn</th>
+              <th className="product-col-stock" scope="col">Tồn kho</th>
+              <th className="product-col-unit" scope="col">Đơn vị</th>
+              <th className="product-col-time" scope="col">Thời gian tạo</th>
+              <th className="product-col-action" scope="col">Thao tác</th>
             </tr>
           </thead>
           <tbody>
@@ -583,7 +583,7 @@ export default function ProductListPage() {
                     <span className="muted"> +{(p.units || []).length - 1}</span>
                   ) : null}
                 </td>
-                <td className="product-col-time">{formatDateTime(p.createdAt)}</td>
+                <td className="product-col-time">{formatDateTime(p.createdAt) || '—'}</td>
                 <td className="product-col-action">
                   <Link className="btn product-edit-btn" to={`/products/${p.id}/edit`}>
                     <Pencil size={15} strokeWidth={2} aria-hidden />

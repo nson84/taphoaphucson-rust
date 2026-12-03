@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:web": "vite --mode web-preview --host 127.0.0.1 --strictPort",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"

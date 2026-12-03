@@ -4,8 +4,8 @@ const ToastContext = createContext(null)
 
 let toastId = 0
 
-const SUCCESS_COLORS = ['#0000cd', '#f59e0b', '#22c55e', '#3b82f6', '#4169e1', '#14b8a6', '#f97316']
-const FAIL_COLORS = ['#00008b', '#0000a8', '#191970', '#6b7280', '#4b5563', '#000080']
+const SUCCESS_COLORS = ['var(--accent)', '#f59e0b', '#22c55e', 'var(--accent-hover)', '#14b8a6', '#f97316']
+const FAIL_COLORS = ['var(--danger)', 'var(--accent-hover)', '#6b7280', '#4b5563']
 
 function buildBurstParticles(type) {
   const count = type === 'success' ? 28 : 18
